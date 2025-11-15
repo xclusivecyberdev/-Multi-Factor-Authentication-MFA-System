@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  mfa-api:
+    build: .
+    container_name: mfa-system
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://mfa:mfa_password@postgres:5432/mfa_db
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - ./:/app
+    networks:
+      - mfa-network
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: mfa-postgres
+    environment:
+      - POSTGRES_USER=mfa
+      - POSTGRES_PASSWORD=mfa_password
+      - POSTGRES_DB=mfa_db
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - mfa-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: mfa-redis
+    volumes:
+      - redis-data:/data
+    networks:
+      - mfa-network
+
+volumes:
+  postgres-data:
+  redis-data:
+
+networks:
+  mfa-network:
+    driver: bridge

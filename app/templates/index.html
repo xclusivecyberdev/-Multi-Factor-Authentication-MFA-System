@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>{{ app_name }}</h1>
+            <p class="version">Version {{ version }}</p>
+        </header>
+
+        <main>
+            <section class="welcome">
+                <h2>Welcome to the Multi-Factor Authentication System</h2>
+                <p>A comprehensive, production-ready MFA solution with multiple authentication methods.</p>
+            </section>
+
+            <section class="features">
+                <h2>Features</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>🔐 TOTP Authentication</h3>
+                        <p>Time-based One-Time Passwords with QR code generation for authenticator apps</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📱 SMS Verification</h3>
+                        <p>SMS-based verification codes via Twilio integration</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🔑 Backup Codes</h3>
+                        <p>Secure backup codes for account recovery</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>👆 Biometric Auth</h3>
+                        <p>WebAuthn/FIDO2 biometric authentication simulation</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🍪 Secure Sessions</h3>
+                        <p>JWT-based sessions with secure HTTP-only cookies</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🔄 Account Recovery</h3>
+                        <p>Email-based password and MFA reset mechanisms</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="api-docs">
+                <h2>API Documentation</h2>
+                <p>Interactive API documentation is available at:</p>
+                <ul>
+                    <li><a href="/docs" target="_blank">Swagger UI Documentation</a></li>
+                    <li><a href="/redoc" target="_blank">ReDoc Documentation</a></li>
+                </ul>
+            </section>
+
+            <section class="quick-start">
+                <h2>Quick Start</h2>
+                <div class="code-block">
+                    <h3>1. Register a new user</h3>
+                    <pre><code>POST /auth/register
+{
+  "username": "user123",
+  "email": "user@example.com",
+  "password": "SecurePass123!"
+}</code></pre>
+                </div>
+
+                <div class="code-block">
+                    <h3>2. Login</h3>
+                    <pre><code>POST /auth/login
+{
+  "username": "user123",
+  "password": "SecurePass123!"
+}</code></pre>
+                </div>
+
+                <div class="code-block">
+                    <h3>3. Setup TOTP MFA</h3>
+                    <pre><code>POST /mfa/totp/setup
+Authorization: Bearer {token}</code></pre>
+                </div>
+
+                <div class="code-block">
+                    <h3>4. Verify TOTP</h3>
+                    <pre><code>POST /mfa/totp/verify
+{
+  "token": "123456"
+}</code></pre>
+                </div>
+            </section>
+
+            <section class="security">
+                <h2>Security Features</h2>
+                <ul>
+                    <li>Password hashing with bcrypt</li>
+                    <li>Rate limiting on authentication endpoints</li>
+                    <li>Account lockout after failed attempts</li>
+                    <li>Secure session management with HTTP-only cookies</li>
+                    <li>CSRF protection with SameSite cookies</li>
+                    <li>Security headers (HSTS, X-Frame-Options, etc.)</li>
+                    <li>Comprehensive audit logging</li>
+                    <li>Token expiration and rotation</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 {{ app_name }}. Built with FastAPI, SQLAlchemy, and pyotp.</p>
+        </footer>
+    </div>
+</body>
+</html>
